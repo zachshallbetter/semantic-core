@@ -21,7 +21,8 @@ crates/
   sc-vocab      sc-vocab-1 predicate registry: class constraints, inverses, unknown predicates kept as values
   sc-core       things, artifacts, revisions, instances, presentations, relationships, assertions,
                 observations, hash-chained event log, SQLite materialization, resolver
-  sc-cli        sc: link, move-resolve, inspect, retract, export, import, why
+  sc-cli        sc: init, add-thing, add-file, link, accept, move-resolve, gone, inspect, why, history,
+                retract, export, import, verify
   sc-ffi        C ABI for the Swift package
 swift/SemanticCore  Swift package over sc-ffi: Envelope, Signature, Hash, JCS, Store; golden vector both ways
 fixtures/           moves, copies, edits, deletes, ambiguous, containers, access, vectors
@@ -39,6 +40,27 @@ swift test --package-path swift/SemanticCore    # Swift package, including the g
 scripts/package-swift.sh                        # the standalone Swift distribution
 scripts/test-swift-distribution.sh              # a separate Git dependency consumer
 ```
+
+## Try it
+
+Build the CLI and run the Stage 1 proof by hand (Rust 1.80 or later). Commands print the ids you pass to the next one; `--db` or `SC_DB` names the library file.
+
+```sh
+cargo build -p sc-cli                    # binary: target/debug/sc
+export SC_DB=$PWD/library.db
+sc init --owner zach
+sc add-file a.txt                        # prints artifact, revision and instance ids
+sc add-file b.txt
+sc link <artifact-a> DOCUMENTS <artifact-b>
+mv a.txt moved.txt
+sc move-resolve moved.txt                # resolves by within-volume key; prints the evidence
+sc inspect <artifact-a>
+sc retract <assertion-id> --reason "mistaken link"
+sc history <artifact-a>
+sc verify                                # checks the hash chain
+```
+
+`sc` has no install step or published release yet; run it from `target/`. The full command list is in `crates/sc-cli/src/main.rs`.
 
 ## Stage 1 proof
 

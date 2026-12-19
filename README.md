@@ -1,10 +1,23 @@
 # Semantic Core
 
-**Connect files and records that refer to the same thing.** Semantic Core is a local-first substrate for durable identity and relationships across information artifacts.
+**Connect files and records that refer to the same thing.** Semantic Core records identity, relationships, and evidence locally, independent of where files live.
+
+[![Latest release](https://img.shields.io/github/v/release/zachshallbetter/semantic-core?label=release&color=4da3ff)](https://github.com/zachshallbetter/semantic-core/releases/latest) [![citation](https://img.shields.io/badge/citation-CITATION.cff-007ec6)](CITATION.cff) [![CI](https://github.com/zachshallbetter/semantic-core/actions/workflows/ci.yml/badge.svg)](https://github.com/zachshallbetter/semantic-core/actions/workflows/ci.yml) <br>
+[![license](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-007ec6)](#license) [![workspace](https://img.shields.io/badge/workspace-0.1.0-1bb39c)](Cargo.toml)
+
+> Stage 1 covers the Rust and Swift stores. Live Spotlight registration is Stage 2.
 
 **Files have locations. Information has identity. Things have relationships.**
 
 A receipt, a warranty, a manual and a service record can all refer to the same dishwasher while living in unrelated folders. Moving a file does not sever a justified relationship. Copying a file does not create the same instance. Identical bytes do not prove identical meaning. Semantic Core keeps those distinctions as data, with provenance and a reversible history, independently of any application, renderer or model.
+
+## How a record refers to a thing
+
+The interchange test connects a receipt to a thing and checks that the link retains its evidence.
+
+![How a record refers to a thing. The interchange test connects a receipt to a thing and checks that the link retains its evidence.](docs/diagrams/document-links/overview-dark.png)
+
+[Source and refresh command](docs/diagrams/document-links/README.md) · [GitHub Next Projections](https://github.com/githubnext/projections)
 
 ## Status
 

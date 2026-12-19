@@ -1,0 +1,19 @@
+{
+  "id": "document-links",
+  "title": "How a record refers to a thing",
+  "extractor": {
+    "command": [
+      "python3",
+      ".github/projections/document-links/extract.py"
+    ],
+    "sources": [
+      "crates/sc-core/tests/interchange.rs"
+    ]
+  },
+  "renderer": "dag",
+  "presentation": {
+    "rendererOptions": {
+      "colorBy": "kind"
+    }
+  }
+}

@@ -1,6 +1,6 @@
 # Semantic Core
 
-A portable, local-first identity and relationship substrate for files, information artifacts, and the things they describe.
+**Connect files and records that refer to the same thing.** Semantic Core is a local-first substrate for durable identity and relationships across information artifacts.
 
 **Files have locations. Information has identity. Things have relationships.**
 
